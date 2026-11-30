@@ -8,7 +8,7 @@
 //
 // Options are read from data-* attributes on #tio-root (see readOptions).
 
-/* global __EMBED__, __SINGLE__ */
+/* global __EMBED__, __SINGLE__, __BUILD_ID__ */
 import INLINE from 'tio-assets' // aliased in vite.config.js: inlined data URLs (single build) or null
 
 export const EMBED = typeof __EMBED__ !== 'undefined' && __EMBED__
@@ -29,7 +29,10 @@ export const config = {
   visitHref: EMBED ? '/visit' : '#visit',
 }
 
-export const asset = (p) => (INLINE && INLINE[p]) || config.base + p.replace(/^\//, '')
+// The host sends no cache rules and file names stay the same when a photo is replaced,
+// so tag every URL with this build's id: a new deploy always loads the new files.
+const BUILD = typeof __BUILD_ID__ !== 'undefined' ? __BUILD_ID__ : ''
+export const asset = (p) => (INLINE && INLINE[p]) || config.base + p.replace(/^\//, '') + (BUILD ? `?v=${BUILD}` : '')
 
 const on = (v, fallback) => (v == null ? fallback : v !== 'off' && v !== 'false')
 
