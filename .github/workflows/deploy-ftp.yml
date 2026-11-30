@@ -4,7 +4,7 @@
 #   FTP_SERVER, FTP_USERNAME, FTP_PASSWORD
 # Optional variable (same page, "Variables" tab):
 #   FTP_SERVER_DIR — folder on the server to upload into, ending in "/" (overrides the default)
-#                    Defaults to public_html/.
+#                    Defaults to public_html/design/TioBetos/ (→ tdcatalog.com/design/TioBetos/).
 name: Deploy to FTP
 
 on:
@@ -39,4 +39,4 @@ jobs:
           username: ${{ secrets.FTP_USERNAME }}
           password: ${{ secrets.FTP_PASSWORD }}
           local-dir: ./dist/
-          server-dir: ${{ vars.FTP_SERVER_DIR || 'public_html/' }}
+          server-dir: ${{ vars.FTP_SERVER_DIR || 'public_html/design/TioBetos/' }}

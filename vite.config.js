@@ -14,6 +14,8 @@ export default defineConfig(({ mode }) => {
   const single = mode === 'single'
   const embed = mode === 'embed' || single
   return {
+    // relative URLs so the standalone build works from any folder (e.g. tdcatalog.com/design/TioBetos/)
+    base: embed ? '/' : './',
     plugins: [react()],
     server: { port: 5180, host: '127.0.0.1' },
     assetsInclude: ['**/*.glb'],
