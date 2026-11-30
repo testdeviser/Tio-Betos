@@ -8,13 +8,16 @@
 //
 // Options are read from data-* attributes on #tio-root (see readOptions).
 
-/* global __EMBED__ */
+/* global __EMBED__, __SINGLE__ */
+import INLINE from 'tio-assets' // aliased in vite.config.js: inlined data URLs (single build) or null
+
 export const EMBED = typeof __EMBED__ !== 'undefined' && __EMBED__
+export const SINGLE = typeof __SINGLE__ !== 'undefined' && __SINGLE__
 
 // Where /models and /brand live. In the embed build that's the folder tio.js
 // was loaded from, so the snippet never needs a URL for assets.
 // window.TIO_BASE (set before the script) overrides it.
-const autoBase = EMBED ? new URL(/* @vite-ignore */ './', import.meta.url).href : import.meta.env.BASE_URL
+const autoBase = EMBED && !SINGLE ? new URL(/* @vite-ignore */ './', import.meta.url).href : import.meta.env.BASE_URL
 const base = (typeof window !== 'undefined' && window.TIO_BASE) || autoBase
 
 export const config = {
@@ -26,7 +29,7 @@ export const config = {
   visitHref: EMBED ? '/visit' : '#visit',
 }
 
-export const asset = (p) => config.base + p.replace(/^\//, '')
+export const asset = (p) => (INLINE && INLINE[p]) || config.base + p.replace(/^\//, '')
 
 const on = (v, fallback) => (v == null ? fallback : v !== 'off' && v !== 'false')
 

@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Squarespace mock — Tio Beto's embed test</title>
+  <!-- Rough stand-in for a Squarespace 7.1 page: fixed header, constrained
+       content column, and deliberately pushy element styles, to prove the
+       embed neither leaks styles out nor gets restyled. -->
+  <style>
+    html { font-size: 18px; }
+    body { margin: 0; font-family: Georgia, serif; color: #222; background: #fff; line-height: 1.8; }
+    h1, h2, h3 { font-family: Georgia, serif; font-weight: 400; color: #111; margin: 1.2em 0 .6em; letter-spacing: .05em; text-transform: uppercase; }
+    p { margin: 1em 0; }
+    a { color: #0645ad; text-decoration: underline; }
+    button { background: #000; color: #fff; padding: 14px 28px; border-radius: 4px; text-transform: uppercase; }
+    img { border-radius: 12px; box-shadow: 0 6px 20px rgba(0,0,0,.25); }
+    ul { list-style: disc; padding-left: 2em; }
+    .header { position: fixed; inset: 0 0 auto 0; height: 76px; z-index: 1000; background: #fff; border-bottom: 1px solid #ddd;
+      display: flex; align-items: center; justify-content: space-between; padding: 0 4vw; box-sizing: border-box; }
+    .header nav a { margin-left: 28px; color: #111; text-decoration: none; font-size: 15px; }
+    .page-section { padding: 0; }
+    .content-wrapper { max-width: 1100px; margin: 0 auto; padding: 0 3vw; }
+    .sqs-block { padding: 17px 0; }
+    .spacer { height: 76px; }
+    .native { padding: 100px 0; background: #f4efe6; }
+    .native:nth-of-type(even) { background: #fff; }
+    footer { padding: 60px 0; background: #2B1747; color: #fff; text-align: center; }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <strong>TIO BETO'S 502</strong>
+    <nav><a href="#">Home</a><a href="#">Menu</a><a href="#">Catering</a><a href="#">Visit</a></nav>
+  </header>
+  <div class="spacer"></div>
+
+  <!-- Squarespace section > content column > Code Block -->
+  <section class="page-section">
+    <div class="content-wrapper">
+      <div class="sqs-block code-block sqs-block-code">
+        <div class="sqs-block-content">
+
+          <!-- ↓↓↓ exactly what gets pasted into the Squarespace Code Block ↓↓↓ -->
+          <div id="tio-root"></div>
+          <script src="./tio.js"></script>
+          <!-- ↑↑↑ -->
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="native"><div class="content-wrapper">
+    <h2>Our Menu (native Squarespace section)</h2>
+    <p>This stands in for sections built with normal Squarespace blocks. If the embed leaks styles, this text, the link and the button below would change.</p>
+    <p><a href="#">A normal Squarespace link</a></p>
+    <button>Squarespace button</button>
+    <ul><li>Lemonades</li><li>Dirty sodas</li></ul>
+  </div></section>
+  <section class="native"><div class="content-wrapper">
+    <h2>Catering</h2><p>Another native section to scroll through.</p>
+  </div></section>
+  <footer>© Tio Beto's 502 — footer</footer>
+</body>
+</html>
