@@ -27,6 +27,18 @@ jobs:
           node-version: 20
           cache: npm
 
+      # TEMP: show the FTP folder layout (folder names only) to find the web folder
+      - name: List FTP folders
+        env:
+          H: ${{ secrets.FTP_SERVER }}
+          U: ${{ secrets.FTP_USERNAME }}
+          P: ${{ secrets.FTP_PASSWORD }}
+        run: |
+          for d in "" "public_html/" "public_html/design/" "design/" "TioBetos/" "public_html/design/TioBetos/"; do
+            echo "== /$d"; curl -s --max-time 20 --list-only "ftp://$H/$d" --user "$U:$P" | head -40 || true
+          done
+          echo "== login folder"; curl -s --max-time 20 "ftp://$H/" --user "$U:$P" -Q "PWD" -o /dev/null -v 2>&1 | grep -i ' 257 ' || true
+
       - run: npm ci
       - run: npm run build
 
