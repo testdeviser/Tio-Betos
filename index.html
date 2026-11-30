@@ -9,6 +9,23 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Caveat:wght@600;700&family=Nunito:wght@500;700;800;900&display=swap" rel="stylesheet" />
+    <!-- the host (nginx) sends no cache rules, so ask browsers to re-check this page on every visit -->
+    <meta http-equiv="Cache-Control" content="no-cache, must-revalidate" />
+    <meta http-equiv="Pragma" content="no-cache" />
+    <!-- If an old cached copy of this page asks for build files a newer deploy removed,
+         reload once with a fresh URL instead of showing a blank page. -->
+    <script>
+      (function () {
+        var KEY = 'tio-fresh-reload'
+        window.addEventListener('error', function (e) {
+          var t = e.target, url = t && (t.src || t.href)
+          if (!url || String(url).indexOf('/assets/') < 0 || sessionStorage.getItem(KEY)) return
+          sessionStorage.setItem(KEY, '1')
+          location.replace(location.pathname + '?v=' + Date.now() + location.hash)
+        }, true)
+        window.addEventListener('load', function () { setTimeout(function () { sessionStorage.removeItem(KEY) }, 8000) })
+      })()
+    </script>
     <style>html, body { margin: 0; background: #FBF5EA; overflow-x: hidden; }</style>
   </head>
   <body>
