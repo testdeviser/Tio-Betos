@@ -6,7 +6,15 @@ import './index.css'
 import cssText from 'tio-css' // aliased in vite.config.js: inlined CSS (single build) or ''
 
 // The 3D experience is its own chunk, so phones/tablets never download three.js.
-const App = lazy(() => import('./App.jsx'))
+// If this chunk is gone (an old cached page after a new deploy), reload once with a fresh URL.
+function freshReload(err) {
+  const KEY = 'tio-fresh-reload'
+  if (EMBED || sessionStorage.getItem(KEY)) throw err
+  sessionStorage.setItem(KEY, '1')
+  window.location.replace(window.location.pathname + '?v=' + Date.now() + window.location.hash)
+  return new Promise(() => {}) // keep showing the loader while the page reloads
+}
+const App = lazy(() => import('./App.jsx').catch(freshReload))
 
 const DESKTOP = '(min-width: 1024px)'
 const FONTS = 'https://fonts.googleapis.com/css2?family=Bowlby+One&family=Caveat:wght@600;700&family=Nunito:wght@500;700;800;900&display=swap'
