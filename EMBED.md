@@ -33,7 +33,6 @@ Scripts don't run inside the editor; check on the preview/live page.
 | `data-visit-link` | `/visit` | where "Find us" goes |
 | `data-nav` | `off` | `on` shows our Order-ticket menu + mini logo |
 | `data-smooth` | `off` | `on` enables Lenis smooth scroll (may fight Squarespace) |
-| `data-next` | `off` | `on` shows the "THE MENU" placeholder after the ticker |
 
 Set `window.TIO_BASE = 'https://…/'` before the script to load assets from somewhere else.
 

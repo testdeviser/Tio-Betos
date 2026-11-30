@@ -91,3 +91,7 @@ html.lenis, html.lenis body { height: auto; }
 #tio-root .note-float { animation: tio-notefloat 2.2s ease-in-out infinite; }
 @keyframes tio-march { to { stroke-dashoffset: -24 } }
 #tio-root .march { stroke-dasharray: 7 5; animation: tio-march .9s linear infinite; }
+
+/* sections below the story: fade-up on enter (Squarespace: Site Styles → Animations) */
+#tio-root .reveal { opacity: 0; translate: 0 36px; transition: opacity .7s ease, translate .7s cubic-bezier(.2,.7,.2,1); }
+#tio-root .reveal.is-in { opacity: 1; translate: 0 0; }

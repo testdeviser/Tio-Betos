@@ -182,6 +182,16 @@ Fallback plan if ever needed: multi-file embed on jsDelivr (public repo) or Netl
 
 - **Paused (2026-11-30):** Squarespace trial/free plan doesn't run Code Block JS, so the 3D hero can't run there. Squarespace building waits for a paid plan; development continues in the React project.
 
+## 10c. Home sections in React (2026-11-30, uncommitted)
+
+- `src/components/Sections.jsx` + `src/content.js`: 10 desktop sections after the story/"THE MENU" splash, standalone only (`config.sections`, off in embed; `data-sections` overrides). Order: Favorites (#favorites) → Full menu + 16 flavors (#menu) → Order band (wave) → How we make it (#fresh) → Lunch (#lunch, scallop) → Parties & gallons (#catering) → About + Grade A (#about) → Follow the fun → Visit + map (#visit) → Footer.
+- Built for 1:1 Squarespace conversion: each `<Section theme>` = one Squarespace section (lightest/light/accent/darkest), only native block types, all copy in `content.js` matching BUILD_GUIDE numbering. `ORDER_HREF` = tel until DoorDash link arrives.
+- Client photos copied to `public/photos/` (640px Facebook images; hi-res still needed). Reviews section intentionally skipped (no real reviews yet) — Grade A photo used instead.
+- "next up… THE MENU" placeholder (NextUp, `data-next`) removed at user request; nav/hero "menu" links now target the real menu section `#menu`.
+- Ice melt: `story.melt0–4` (scroll-owned) tweened 0.84+i·0.07, 0.65 long; cubes shrink/slump, sink, tint to drink colour, fade, with surface ripples (Cup.jsx `Ice`).
+- Menu copy re-checked against the client's menu board, dirty-soda and flavors graphics (Freezes category, full descriptions, dirty-soda descriptions). TODOs in content.js: Flavor Freeze price, Dragon/Freezes text cut off in photo, dirty soda $8 vs $7, food items without prices. BUILD_GUIDE update deferred until Squarespace build.
+- Fixed dev HMR infinite loop: `index.css?inline` now only imported in the single build via alias `tio-css` (`src/css-inline.js` / `src/css-none.js`).
+
 ## 11. Next steps / ideas (not yet requested unless noted)
 
 1. Apply the user's upcoming changes (keep single-file compatible; rebuild + re-upload).

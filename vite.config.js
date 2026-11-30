@@ -17,7 +17,12 @@ export default defineConfig(({ mode }) => {
     plugins: [react()],
     server: { port: 5180, host: '127.0.0.1' },
     assetsInclude: ['**/*.glb'],
-    resolve: { alias: { 'tio-assets': src(single ? 'assets-inline.js' : 'assets-none.js') } },
+    resolve: {
+      alias: {
+        'tio-assets': src(single ? 'assets-inline.js' : 'assets-none.js'),
+        'tio-css': src(single ? 'css-inline.js' : 'css-none.js'),
+      },
+    },
     define: {
       __EMBED__: JSON.stringify(embed),
       __SINGLE__: JSON.stringify(single),

@@ -28,31 +28,77 @@ const ICE = [
   { rest: [0.2, -HALF + 0.76, -0.14], from: [0.6, 8.6, 0.2], rot: [0.2, -0.7, -0.3], spin: [3, -2, 3] },
 ]
 
+const ICE_COLOR = new THREE.Color('#D2F1FF')
+const ICE_GLOW = new THREE.Color('#7FD3FF')
+const smooth = THREE.MathUtils.smoothstep
+
 function Ice({ i }) {
   const ref = useRef()
+  const mat = useRef()
+  const ripples = useRef()
   const cfg = ICE[i]
-  useFrame(() => {
+  const drink = useMemo(() => new THREE.Color(), [])
+  useFrame((state) => {
     const p = clamp01(story['ice' + i])
+    const melt = clamp01(story['melt' + i])
     const m = ref.current
-    m.visible = p > 0.001
+    m.visible = p > 0.001 && melt < 0.995
     const e = bounce(p)
     // ice floats just under the liquid surface (or sits on the floor if the cup is empty)
     const restY = Math.max(cfg.rest[1], surfaceY(fillT()) + 0.1 + (i % 3) * 0.09) // packed ice pokes above the drink
-    const y = lerp(cfg.from[1], restY, e)
+    // melting: the cube settles lower and sinks below the surface as it dissolves
+    const y = lerp(cfg.from[1], restY, e) - melt * (0.16 + (i % 3) * 0.06)
     m.position.set(lerp(cfg.from[0], cfg.rest[0], e), y, lerp(cfg.from[2], cfg.rest[2], e))
+    const t = state.clock.elapsedTime
+    const drift = melt * 0.25 * Math.sin(t * 0.8 + i) // softened cube slowly turns in the drink
     m.rotation.set(
       cfg.rot[0] + (1 - e) * cfg.spin[0],
-      cfg.rot[1] + (1 - e) * cfg.spin[1],
+      cfg.rot[1] + (1 - e) * cfg.spin[1] + drift,
       cfg.rot[2] + (1 - e) * cfg.spin[2],
     )
+    // shrink, slumping a little more in height than width (water runs off the top)
+    const k = smooth(melt, 0, 1)
+    const s = 1 - 0.82 * k
+    m.scale.set(s * (1 + 0.06 * k), s * (1 - 0.22 * k), s * (1 + 0.06 * k))
+    // the cube goes glassy and takes on the drink's colour before it disappears
+    drink.setRGB(story.r, story.g, story.b, THREE.SRGBColorSpace)
+    mat.current.color.copy(ICE_COLOR).lerp(drink, 0.55 * k)
+    mat.current.emissive.copy(ICE_GLOW).lerp(drink, 0.6 * k)
+    mat.current.opacity = 0.82 * (1 - smooth(melt, 0.45, 1))
+    mat.current.roughness = 0.08 + 0.12 * k
+
+    // soft ripples on the surface above the cube while it dissolves
+    const g = ripples.current
+    const active = p > 0.98 && melt > 0.01 && melt < 0.99 && fillT() > 0.05
+    g.visible = active
+    if (active) {
+      g.position.set(cfg.rest[0], surfaceY(fillT()) + 0.004, cfg.rest[2])
+      const strength = Math.sin(Math.PI * melt) * 0.55
+      g.children.forEach((ring, r) => {
+        const ph = (t * 0.7 + r / g.children.length + i * 0.13) % 1
+        ring.scale.setScalar(0.08 + ph * 0.34)
+        ring.material.opacity = strength * (1 - ph)
+      })
+    }
   })
   return (
-    <RoundedBox ref={ref} args={[0.4, 0.4, 0.4]} radius={0.09} smoothness={4} renderOrder={3}>
-      <meshPhysicalMaterial
-        color="#D2F1FF" emissive="#7FD3FF" emissiveIntensity={0.18} transparent opacity={0.82} roughness={0.08} metalness={0}
-        clearcoat={1} clearcoatRoughness={0.05} ior={1.31} envMapIntensity={1.6}
-      />
-    </RoundedBox>
+    <>
+      <RoundedBox ref={ref} args={[0.4, 0.4, 0.4]} radius={0.09} smoothness={4} renderOrder={3}>
+        <meshPhysicalMaterial
+          ref={mat}
+          color="#D2F1FF" emissive="#7FD3FF" emissiveIntensity={0.18} transparent opacity={0.82} roughness={0.08} metalness={0}
+          clearcoat={1} clearcoatRoughness={0.05} ior={1.31} envMapIntensity={1.6}
+        />
+      </RoundedBox>
+      <group ref={ripples} visible={false}>
+        {[0, 1].map((r) => (
+          <mesh key={r} rotation-x={-Math.PI / 2} renderOrder={4}>
+            <ringGeometry args={[0.82, 1, 40]} />
+            <meshBasicMaterial color="#ffffff" transparent opacity={0} depthWrite={false} toneMapped={false} />
+          </mesh>
+        ))}
+      </group>
+    </>
   )
 }
 

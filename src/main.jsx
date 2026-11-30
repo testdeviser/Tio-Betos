@@ -3,7 +3,7 @@ import ReactDOM from 'react-dom/client'
 import Fallback from './components/Fallback.jsx'
 import { EMBED, SINGLE, asset, readOptions } from './config'
 import './index.css'
-import cssText from './index.css?inline'
+import cssText from 'tio-css' // aliased in vite.config.js: inlined CSS (single build) or ''
 
 // The 3D experience is its own chunk, so phones/tablets never download three.js.
 const App = lazy(() => import('./App.jsx'))
