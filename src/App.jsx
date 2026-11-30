@@ -3,7 +3,8 @@ import Lenis from 'lenis'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import Story from './components/Story'
-import { Loader, Ticker, NextUp, Ticket, MenuOverlay, MiniLogo } from './components/Chrome'
+import Sections from './components/Sections'
+import { Loader, Ticker, Ticket, MenuOverlay, MiniLogo } from './components/Chrome'
 import { story } from './store'
 import { config } from './config'
 
@@ -60,7 +61,7 @@ export default function App() {
       )}
       <Story ready={ready} />
       <Ticker />
-      {config.next && <NextUp />}
+      {config.sections && <Sections />}
       <div className="paper" />
       <div className="grain" />
     </div>

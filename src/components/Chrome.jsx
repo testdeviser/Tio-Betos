@@ -179,22 +179,3 @@ export function Ticker() {
     </div>
   )
 }
-
-export function NextUp() {
-  // placeholder for the Menu section we'll build next
-  const arcs = ['#FF5C9E', '#FF9F1C', '#FFC72C', '#9BE15D', '#2EC4F1', '#7B3FC4']
-  return (
-    <section id="menu" className="relative flex h-screen items-end justify-center overflow-hidden bg-cream">
-      <div className="absolute bottom-[-60vw] left-1/2 -translate-x-1/2">
-        {arcs.map((c, i) => (
-          <div key={c} className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full"
-            style={{ background: c, width: `${150 - i * 18}vw`, height: `${150 - i * 18}vw` }} />
-        ))}
-      </div>
-      <div className="relative z-10 mb-[18vh] text-center">
-        <p className="font-hand text-[2.4vw] text-grape">next up…</p>
-        <h2 className="headline text-[8vw] text-cream [-webkit-text-stroke:0.3vw_#2B1747]">THE MENU</h2>
-      </div>
-    </section>
-  )
-}

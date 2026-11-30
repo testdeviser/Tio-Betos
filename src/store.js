@@ -25,6 +25,7 @@ export const story = {
   // ── owned by the scroll timeline
   floaters: 1,                         // fruit drifting around the cup on first screen
   ice0: 0, ice1: 0, ice2: 0, ice3: 0, ice4: 0,
+  melt0: 0, melt1: 0, melt2: 0, melt3: 0, melt4: 0, // 1 = cube fully dissolved into the drink
   pour: 0,
   fill: 0,                             // added on top of baseFill
   fruit0: 0, fruit1: 0,

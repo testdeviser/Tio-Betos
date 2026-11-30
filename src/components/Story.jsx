@@ -95,10 +95,10 @@ function Sticker({ i, icon, title, hand, tint, pos, rot, arrow, light }) {
 }
 
 const SIGNATURES = [
-  { name: 'Tropical', desc: 'mango, pineapple, coconut cream', hex: '#FF9F1C' },
-  { name: 'Cardinal', desc: 'strawberry, blackberry, orange', hex: '#E8343A' },
-  { name: 'Ocean', desc: 'coconut, blue raspberry, sparkling', hex: '#2EC4F1' },
-  { name: 'Dragon', desc: 'dragon fruit & fresh mango', hex: '#FF2E9A' },
+  { name: 'Tropical', desc: 'mango, pineapple, coconut cream, agave', hex: '#FF9F1C' },
+  { name: 'Cardinal', desc: 'strawberry, blackberry, orange, agave', hex: '#E8343A' },
+  { name: 'Ocean', desc: 'coconut, blue raspberry, sparkling, Powerade', hex: '#2EC4F1' },
+  { name: 'Dragon', desc: 'dragon fruit & fresh mango juice', hex: '#FF2E9A' },
 ]
 
 const ALL_FLAVORS = [
@@ -266,6 +266,8 @@ export default function Story({ ready }) {
         .to(bg.current, { backgroundColor: BG[1], duration: 0.4 }, 0.1)
       titleIn(1, 0.32); stickerIn(1, 0.45); infoIn(1, 0.42)
       ;[0, 1, 2, 3, 4].forEach((i) => tl.to(story, { ['ice' + i]: 1, duration: 0.34 }, 0.45 + i * 0.07))
+      // each cube slowly melts into the drink once it has landed (done before scroll 2)
+      ;[0, 1, 2, 3, 4].forEach((i) => tl.to(story, { ['melt' + i]: 1, duration: 0.65, ease: 'sine.inOut' }, 0.84 + i * 0.07))
       tl.to(story, { fill: 0.06, duration: 0.25, ease: 'power1.out' }, 0.65)
 
       // …straight into the pour

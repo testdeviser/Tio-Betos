@@ -24,7 +24,7 @@ export const config = {
   base: base.endsWith('/') ? base : base + '/',
   nav: !EMBED,          // our ticket menu + mini logo (Squarespace has its own header)
   smooth: !EMBED,       // Lenis smooth scroll (off in Squarespace: it fights their scroll)
-  next: !EMBED,         // "THE MENU" placeholder after the ticker
+  sections: !EMBED,     // home sections below the story (built natively in Squarespace instead)
   menuHref: EMBED ? '/menu' : '#menu',
   visitHref: EMBED ? '/visit' : '#visit',
 }
@@ -37,7 +37,7 @@ export function readOptions(el) {
   const d = el.dataset
   config.nav = on(d.nav, config.nav)
   config.smooth = on(d.smooth, config.smooth)
-  config.next = on(d.next, config.next)
+  config.sections = on(d.sections, config.sections)
   if (d.menuLink) config.menuHref = d.menuLink
   if (d.visitLink) config.visitHref = d.visitLink
   config.offsetSetting = d.offset || 'auto'
