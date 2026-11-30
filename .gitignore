@@ -4,3 +4,4 @@ dist
 # full-size Meshy originals (~100 MB); the optimized models the site uses live in public/models
 assets/3d/source/
 dist-embed
+dist-single

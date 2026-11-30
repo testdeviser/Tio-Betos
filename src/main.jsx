@@ -1,8 +1,9 @@
 import React, { Suspense, lazy, useEffect, useState } from 'react'
 import ReactDOM from 'react-dom/client'
 import Fallback from './components/Fallback.jsx'
-import { EMBED, asset, readOptions } from './config'
+import { EMBED, SINGLE, asset, readOptions } from './config'
 import './index.css'
+import cssText from './index.css?inline'
 
 // The 3D experience is its own chunk, so phones/tablets never download three.js.
 const App = lazy(() => import('./App.jsx'))
@@ -17,8 +18,14 @@ function addHead() {
     l.rel = 'stylesheet'; l.href = FONTS
     document.head.appendChild(l)
   }
-  // embed build: our stylesheet sits next to tio.js
-  if (EMBED && !has('link[data-tio-css]')) {
+  // single-file build: styles travel inside tio.js
+  if (SINGLE && !has('style[data-tio-css]')) {
+    const st = document.createElement('style')
+    st.dataset.tioCss = ''; st.textContent = cssText
+    document.head.appendChild(st)
+  }
+  // multi-file embed build: our stylesheet sits next to tio.js
+  else if (EMBED && !SINGLE && !has('link[data-tio-css]')) {
     const l = document.createElement('link')
     l.rel = 'stylesheet'; l.href = asset('tio.css'); l.dataset.tioCss = ''
     document.head.appendChild(l)
