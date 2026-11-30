@@ -339,6 +339,26 @@ function Follow() {
   )
 }
 
+// round sticker icon + label + value (Squarespace: small image or icon block beside a text block)
+const ICONS = {
+  pin: <><path d="M12 21s-6.5-6.2-6.5-11a6.5 6.5 0 1 1 13 0c0 4.8-6.5 11-6.5 11Z" /><circle cx="12" cy="10" r="2.4" /></>,
+  phone: <path d="M6.6 3.5h2.6l1.4 4-2 1.4a11 11 0 0 0 5.5 5.5l1.4-2 4 1.4v2.6a2 2 0 0 1-2.2 2A16 16 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2Z" />,
+  clock: <><circle cx="12" cy="12" r="8.5" /><path d="M12 7.5V12l3 2" /></>,
+}
+function InfoRow({ icon, tint, label, children }) {
+  return (
+    <div className="flex items-start gap-4">
+      <span className="grid h-12 w-12 shrink-0 place-items-center rounded-full border-[3px] border-grape shadow-[3px_3px_0_#2B1747]" style={{ background: tint }}>
+        <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="#2B1747" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">{ICONS[icon]}</svg>
+      </span>
+      <div>
+        <dt><Label>{label}</Label></dt>
+        <dd className="m-0 mt-1">{children}</dd>
+      </div>
+    </div>
+  )
+}
+
 // 1.9 Visit us — Map (left) + Text & buttons (right)
 function Visit() {
   return (
@@ -350,10 +370,10 @@ function Visit() {
         <div className="reveal flex flex-col justify-center" style={{ transitionDelay: '120ms' }}>
           <H2 className="text-[96px]">{VISIT.title}</H2>
           <Hand className="mt-2 -rotate-2">{VISIT.note}</Hand>
-          <dl className="mt-8 flex flex-col gap-5 text-[20px] font-extrabold leading-snug">
-            <div><dt><Label>Address</Label></dt><dd className="mt-1">{ADDRESS[0]}<br />{ADDRESS[1]}</dd></div>
-            <div><dt><Label>Phone</Label></dt><dd className="mt-1"><a href={TEL} className="hover:underline">{PHONE}</a></dd></div>
-            <div><dt><Label>Hours</Label></dt><dd className="mt-1">{HOURS}</dd></div>
+          <dl className="mt-8 flex flex-col gap-6 text-[20px] font-extrabold leading-snug">
+            <InfoRow icon="pin" tint="#FF3E8A" label="Address">{ADDRESS[0]}<br />{ADDRESS[1]}</InfoRow>
+            <InfoRow icon="phone" tint="#FFC72C" label="Phone"><a href={TEL} className="hover:underline">{PHONE}</a></InfoRow>
+            <InfoRow icon="clock" tint="#FFFFFF" label="Hours">{HOURS}</InfoRow>
           </dl>
           <div className="mt-9 flex gap-4">
             <Btn href={ORDER_HREF}>Order now</Btn>
