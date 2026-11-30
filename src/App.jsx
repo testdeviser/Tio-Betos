@@ -5,6 +5,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import Story from './components/Story'
 import { Loader, Ticker, NextUp, Ticket, MenuOverlay, MiniLogo } from './components/Chrome'
 import { story } from './store'
+import { config } from './config'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -15,15 +16,26 @@ export default function App() {
   const closeMenu = useCallback(() => setMenuOpen(false), [])
   useEffect(() => { window.__menuOpen = menuOpen }, [menuOpen])
 
-  // smooth scrolling, kept in sync with ScrollTrigger
+  // smooth scrolling (standalone only — inside Squarespace we keep native scroll)
   useEffect(() => {
+    if (!config.smooth) return
     const lenis = new Lenis({ lerp: 0.09 })
     lenis.on('scroll', ScrollTrigger.update)
     const raf = (t) => lenis.raf(t * 1000)
     gsap.ticker.add(raf)
     gsap.ticker.lagSmoothing(0)
     window.__lenis = lenis
-    return () => { gsap.ticker.remove(raf); lenis.destroy() }
+    return () => { gsap.ticker.remove(raf); lenis.destroy(); window.__lenis = null }
+  }, [])
+
+  // host pages (Squarespace) can change height after we've measured — e.g. an
+  // announcement bar or late images above us — so re-measure the pin when they do
+  useEffect(() => {
+    let t
+    const ro = new ResizeObserver(() => { clearTimeout(t); t = setTimeout(() => ScrollTrigger.refresh(), 200) })
+    ro.observe(document.body)
+    window.addEventListener('load', () => ScrollTrigger.refresh(), { once: true })
+    return () => { clearTimeout(t); ro.disconnect() }
   }, [])
 
   // pointer → store, used for subtle parallax on the cup & fruit
@@ -37,18 +49,20 @@ export default function App() {
   }, [])
 
   return (
-    <>
+    <div className="tio-app">
       <Loader onDone={onDone} />
-      <MiniLogo />
-      <Ticket onOpen={() => setMenuOpen(true)} />
-      <MenuOverlay open={menuOpen} onClose={closeMenu} />
-      <main>
-        <Story ready={ready} />
-        <Ticker />
-        <NextUp />
-      </main>
+      {config.nav && (
+        <>
+          <MiniLogo />
+          <Ticket onOpen={() => setMenuOpen(true)} />
+          <MenuOverlay open={menuOpen} onClose={closeMenu} />
+        </>
+      )}
+      <Story ready={ready} />
+      <Ticker />
+      {config.next && <NextUp />}
       <div className="paper" />
       <div className="grain" />
-    </>
+    </div>
   )
 }

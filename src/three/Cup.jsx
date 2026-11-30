@@ -4,6 +4,7 @@ import { RoundedBox, Outlines, useGLTF } from '@react-three/drei'
 import * as THREE from 'three'
 import gsap from 'gsap'
 import { story } from '../store'
+import { asset } from '../config'
 import Sunglasses from './Sunglasses'
 import {
   CUP_H, HALF, R_BOTTOM, R_TOP, FLOOR, FILL_MAX,
@@ -223,7 +224,7 @@ function Fruit({ url, scale, rest, from, index }) {
 }
 
 function Lemon() {
-  const { scene } = useGLTF('/models/lemon-slice.glb')
+  const { scene } = useGLTF(asset('/models/lemon-slice.glb'))
   const obj = useMemo(() => scene.clone(true), [scene])
   const ref = useRef()
   useFrame(() => {
@@ -264,7 +265,7 @@ function Straw() {
 }
 
 function Label() {
-  const tex = useLoader(THREE.TextureLoader, '/brand/logo-badge.png')
+  const tex = useLoader(THREE.TextureLoader, asset('/brand/logo-badge.png'))
   tex.colorSpace = THREE.SRGBColorSpace
   tex.anisotropy = 8
   // a curved patch hugging the outer wall, facing the camera
@@ -322,8 +323,8 @@ export default function Cup() {
         <Splash />
         <Sunglasses />
         {ICE.map((_, i) => <Ice key={i} i={i} />)}
-        <Fruit url="/models/strawberry.glb" index={0} scale={0.3} from={[-0.6, 7, 0.2]} rest={[-0.28, 0, 0.18, 0.2, 0.4, 0.25]} />
-        <Fruit url="/models/dragonfruit-cube.glb" index={1} scale={0.19} from={[0.7, 7.5, -0.1]} rest={[0.24, 0, -0.05, 0.3, 0.7, 0.1]} />
+        <Fruit url={asset('/models/strawberry.glb')} index={0} scale={0.3} from={[-0.6, 7, 0.2]} rest={[-0.28, 0, 0.18, 0.2, 0.4, 0.25]} />
+        <Fruit url={asset('/models/dragonfruit-cube.glb')} index={1} scale={0.19} from={[0.7, 7.5, -0.1]} rest={[0.24, 0, -0.05, 0.3, 0.7, 0.1]} />
         <Stream />
         <Straw />
         <Lemon />
@@ -351,6 +352,6 @@ export default function Cup() {
   )
 }
 
-useGLTF.preload('/models/strawberry.glb')
-useGLTF.preload('/models/dragonfruit-cube.glb')
-useGLTF.preload('/models/lemon-slice.glb')
+useGLTF.preload(asset('/models/strawberry.glb'))
+useGLTF.preload(asset('/models/dragonfruit-cube.glb'))
+useGLTF.preload(asset('/models/lemon-slice.glb'))

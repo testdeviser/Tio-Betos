@@ -5,13 +5,14 @@ import * as THREE from 'three'
 import gsap from 'gsap'
 import Cup from './Cup'
 import { story } from '../store'
+import { asset } from '../config'
 
 // fruit drifting around the hero — click one and it flies into the cup
 const FLOATERS = [
-  { url: '/models/strawberry.glb', pos: [-4.7, 0.3, -0.5], s: 0.42, spin: 0.4 },
-  { url: '/models/lemon-slice.glb', pos: [4.8, 1.0, -0.5], s: 0.46, spin: -0.3 },
-  { url: '/models/lemon-slice.glb', pos: [-2.4, -1.3, 0.5], s: 0.32, spin: 0.6 },
-  { url: '/models/strawberry.glb', pos: [2.5, -1.1, 0.5], s: 0.34, spin: -0.5 },
+  { url: asset('/models/strawberry.glb'), pos: [-4.7, 0.3, -0.5], s: 0.42, spin: 0.4 },
+  { url: asset('/models/lemon-slice.glb'), pos: [4.8, 1.0, -0.5], s: 0.46, spin: -0.3 },
+  { url: asset('/models/lemon-slice.glb'), pos: [-2.4, -1.3, 0.5], s: 0.32, spin: 0.6 },
+  { url: asset('/models/strawberry.glb'), pos: [2.5, -1.1, 0.5], s: 0.34, spin: -0.5 },
 ]
 
 const HALF_CUP = 1.15

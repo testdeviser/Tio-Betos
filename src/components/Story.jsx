@@ -3,6 +3,7 @@ import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import Experience from '../three/Experience'
 import { story, FLAVORS } from '../store'
+import { asset, config, goTo, headerOffset } from '../config'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -132,7 +133,7 @@ const Kicker = ({ children }) => (
   <p className="mb-[0.6vw] text-[0.8vw] font-black uppercase tracking-[0.22em] text-leaf">{children}</p>
 )
 const Btn = ({ href, children, alt }) => (
-  <a href={href} className={`mt-[1vw] inline-block rounded-full px-[1.3vw] py-[0.65vw] text-[0.85vw] font-black uppercase tracking-wider ring-2 ring-grape transition hover:-translate-y-0.5 ${alt ? 'bg-cream text-grape' : 'bg-grape text-sun'}`}>
+  <a href={href} onClick={(e) => { if (href.startsWith('#')) { e.preventDefault(); goTo(href) } }} className={`mt-[1vw] inline-block rounded-full px-[1.3vw] py-[0.65vw] text-[0.85vw] font-black uppercase tracking-wider ring-2 ring-grape transition hover:-translate-y-0.5 ${alt ? 'bg-cream text-grape' : 'bg-grape text-sun'}`}>
     {children}
   </a>
 )
@@ -166,7 +167,7 @@ function HeroLine({ text, className, arch = 0.9, letterClass = 'ch' }) {
 
 
 function SpinBadge() {
-  const go = () => window.__lenis?.scrollTo('#menu', { duration: 1.6 })
+  const go = () => goTo(config.menuHref, 1.6)
   return (
     <button onClick={go} className="group relative block h-[9.5vw] w-[9.5vw]" aria-label="Made fresh, just for you — see the menu">
       <svg viewBox="0 0 200 200" className="spin-badge absolute inset-0 h-full w-full">
@@ -176,7 +177,7 @@ function SpinBadge() {
           <textPath href="#ring">MADE FRESH ✦ JUST FOR YOU ✦ MADE FRESH ✦ JUST FOR YOU ✦</textPath>
         </text>
       </svg>
-      <img src="/brand/logo-badge.png" alt="" className="absolute left-1/2 top-1/2 h-[4.6vw] w-[4.6vw] -translate-x-1/2 -translate-y-1/2 transition group-hover:scale-110 group-hover:rotate-12" />
+      <img src={asset('/brand/logo-badge.png')} alt="" className="absolute left-1/2 top-1/2 h-[4.6vw] w-[4.6vw] -translate-x-1/2 -translate-y-1/2 transition group-hover:scale-110 group-hover:rotate-12" />
     </button>
   )
 }
@@ -217,6 +218,7 @@ export default function Story({ ready }) {
   const root = useRef()
   const bg = useRef()
   const [flavor, setFlavor] = useState('lemonade')
+  const [offset] = useState(headerOffset)
 
   // ── scroll timeline: plain GSAP scrub, two scroll moments.
   //   s0 hero → s1 (ice + pour, full drink) → s2 (straw, lemon, finished cup)
@@ -226,14 +228,14 @@ export default function Story({ ready }) {
       gsap.set('.sticker-1, .sticker-2, .sticker-3', { autoAlpha: 0, scale: 0.4, rotate: 18 })
       gsap.set('.info-1, .info-2, .info-3', { autoAlpha: 0, y: 24 })
       gsap.set('.sch-1, .sch-2, .sch-3', { yPercent: 120, autoAlpha: 0, rotate: () => gsap.utils.random(-25, 25) })
-      const miniLogo = document.querySelector('.mini-logo')
-      gsap.set(miniLogo, { autoAlpha: 0, scale: 0.4, rotate: -30 })
+      const miniLogo = root.current.closest('#tio-root')?.querySelector('.mini-logo') || { autoAlpha: 0, scale: 0, rotate: 0 } // dummy target when nav is off
+      if (miniLogo.nodeType) gsap.set(miniLogo, { autoAlpha: 0, scale: 0.4, rotate: -30 })
 
       const tl = gsap.timeline({
         defaults: { ease: 'none' },
         scrollTrigger: {
           trigger: root.current,
-          start: 'top top',
+          start: () => `top top+=${headerOffset()}`, // pin under the host's fixed header
           end: '+=200%',
           pin: true,
           scrub: 1, // no snap: the page only moves when the visitor scrolls
@@ -296,14 +298,15 @@ export default function Story({ ready }) {
   // ── on-load intro: owns only the letters, intro wrappers and intro-* store values
   useLayoutEffect(() => {
     if (!ready) return
+    const q = gsap.utils.selector(root)
     const tl = gsap.timeline()
-    tl.from('.logo-intro', { scale: 0, rotate: -40, duration: 0.8, ease: 'back.out(2.2)' }, 0)
-      .from('.lead-intro', { autoAlpha: 0, x: (i) => (i ? 40 : -40), duration: 0.5, ease: 'power2.out' }, 0.25)
-      .from('.sun-wrap', { autoAlpha: 0, scale: 0.5, duration: 1.2, ease: 'power2.out' }, 0.2)
-      .from('.arc-intro', { yPercent: 100, duration: 0.8, ease: 'power3.out' }, 0.3)
-      .from('.ch', { yPercent: 120, autoAlpha: 0, rotate: () => gsap.utils.random(-30, 30), stagger: 0.035, duration: 0.6, ease: 'back.out(2.2)' }, 0.25)
+    tl.from(q('.logo-intro'), { scale: 0, rotate: -40, duration: 0.8, ease: 'back.out(2.2)' }, 0)
+      .from(q('.lead-intro'), { autoAlpha: 0, x: (i) => (i ? 40 : -40), duration: 0.5, ease: 'power2.out' }, 0.25)
+      .from(q('.sun-wrap'), { autoAlpha: 0, scale: 0.5, duration: 1.2, ease: 'power2.out' }, 0.2)
+      .from(q('.arc-intro'), { yPercent: 100, duration: 0.8, ease: 'power3.out' }, 0.3)
+      .from(q('.ch'), { yPercent: 120, autoAlpha: 0, rotate: () => gsap.utils.random(-30, 30), stagger: 0.035, duration: 0.6, ease: 'back.out(2.2)' }, 0.25)
       .fromTo(story, { introY: -3.4 }, { introY: 0, duration: 1.3, ease: 'elastic.out(1, 0.6)' }, 0.5)
-      .from('.intro-fade', { autoAlpha: 0, y: 24, stagger: 0.12, duration: 0.6 }, 1.1)
+      .from(q('.intro-fade'), { autoAlpha: 0, y: 24, stagger: 0.12, duration: 0.6 }, 1.1)
     return () => tl.progress(1).kill()
   }, [ready])
 
@@ -314,7 +317,7 @@ export default function Story({ ready }) {
   }
 
   return (
-    <section ref={root} id="story" className="relative h-screen w-full overflow-hidden">
+    <section ref={root} id="story" className="relative w-full overflow-hidden" style={{ height: `calc(100vh - ${offset}px)` }}>
       <div ref={bg} className="absolute inset-0" style={{ backgroundColor: BG[0] }} />
 
       {/* sunburst behind the cup (hero only) */}
@@ -348,7 +351,7 @@ export default function Story({ ready }) {
       <div className="hero-top absolute inset-x-0 top-[2.5vh] z-30 flex items-center justify-center gap-[2.2vw]">
         <span className="lead-intro font-display text-[2.6vw] text-grape">THE</span>
         <span className="logo-intro block">
-          <img src="/brand/logo-badge.png" alt="Tio Beto's — Fresh Drinks" className="logo-bob h-[9.5vw] w-[9.5vw] -rotate-6 drop-shadow-[0.3vw_0.4vw_0_rgba(43,23,71,.35)] transition hover:rotate-6 hover:scale-105" />
+          <img src={asset('/brand/logo-badge.png')} alt="Tio Beto's — Fresh Drinks" className="logo-bob h-[9.5vw] w-[9.5vw] -rotate-6 drop-shadow-[0.3vw_0.4vw_0_rgba(43,23,71,.35)] transition hover:rotate-6 hover:scale-105" />
         </span>
         <span className="lead-intro font-display text-[2.6vw] text-grape">WAY TO</span>
       </div>
@@ -376,8 +379,8 @@ export default function Story({ ready }) {
           </p>
           {/* hidden for now — buttons + scroll cue
           <div className="flex gap-[0.6vw]">
-            <Btn href="#menu">See the menu</Btn>
-            <Btn href="#visit" alt>Find us</Btn>
+            <Btn href={config.menuHref}>See the menu</Btn>
+            <Btn href={config.visitHref} alt>Find us</Btn>
           </div>
           <p className="mt-[1.6vw] flex items-center gap-2 text-[0.8vw] font-extrabold uppercase tracking-[0.2em] text-grape">
             Scroll to pour <span className="bob inline-block">↓</span>
@@ -512,7 +515,7 @@ export default function Story({ ready }) {
               <Kicker>Come say hi</Kicker>
               <p className="text-[1vw] font-extrabold leading-snug">6326 W Highway 146, Crestwood, KY · (502) 207-2838</p>
               <p className="mt-[0.4vw] text-[0.85vw] font-bold">Hosting a party? Pre-order your favorite drinks by the gallon.</p>
-              <Btn href="#visit">Find us</Btn>
+              <Btn href={config.visitHref}>Find us</Btn>
             </Card>
           </div>
         </div>

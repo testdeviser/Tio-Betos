@@ -1,6 +1,11 @@
 /** @type {import('tailwindcss').Config} */
 export default {
   content: ['./index.html', './src/**/*.{js,jsx}'],
+  // Everything is scoped to #tio-root so it can live inside a Squarespace page
+  // without restyling the host site (and the host can't easily restyle us).
+  important: '#tio-root',
+  // Tailwind's global reset would restyle all of Squarespace — we ship a scoped one in index.css
+  corePlugins: { preflight: false },
   theme: {
     extend: {
       colors: {
