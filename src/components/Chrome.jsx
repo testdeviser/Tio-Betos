@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import gsap from 'gsap'
 import { useProgress } from '@react-three/drei'
+import { asset, goTo } from '../config'
 
 const LINKS = [
   { label: 'Menu', href: '#menu', tint: '#FF3E8A' },
@@ -10,20 +11,17 @@ const LINKS = [
   { label: 'Visit', href: '#visit', tint: '#2F5D1E' },
 ]
 
-const go = (href) => {
-  const el = document.querySelector(href)
-  if (el) window.__lenis?.scrollTo(el, { duration: 1.4 })
-}
+const go = (href) => goTo(href)
 
 // Small badge that appears top-left once the hero logo has scrolled away
 export function MiniLogo() {
   return (
     <button
-      onClick={() => window.__lenis?.scrollTo(0, { duration: 1.4 })}
+      onClick={() => goTo(0)}
       className="mini-logo fixed left-[2vw] top-[2.2vh] z-50 invisible opacity-0"
       aria-label="Back to top"
     >
-      <img src="/brand/logo-badge.png" alt="Tio Beto's" className="h-[4.6vw] w-[4.6vw] drop-shadow-md transition hover:rotate-12 hover:scale-105" />
+      <img src={asset('/brand/logo-badge.png')} alt="Tio Beto's" className="h-[4.6vw] w-[4.6vw] drop-shadow-md transition hover:rotate-12 hover:scale-105" />
     </button>
   )
 }
@@ -123,7 +121,7 @@ export function MenuOverlay({ open, onClose }) {
           ))}
         </nav>
         <aside className="flex w-[26vw] flex-col justify-center gap-[2vw]">
-          <img src="/brand/logo-badge.png" alt="Tio Beto's — Fresh Drinks" className="w-[12vw] -rotate-6" />
+          <img src={asset('/brand/logo-badge.png')} alt="Tio Beto's — Fresh Drinks" className="w-[12vw] -rotate-6" />
           <div>
             <p className="text-[0.8vw] font-black uppercase tracking-[0.22em] text-leaf">Visit</p>
             <p className="text-[1.4vw] font-extrabold leading-snug">6326 W Highway 146<br />Crestwood, KY</p>
@@ -154,8 +152,8 @@ export function Loader({ onDone }) {
     }
   }, [progress, active, onDone])
   return (
-    <div className={`fixed inset-0 z-[70] flex flex-col items-center justify-center gap-6 bg-grape transition-[clip-path] duration-[900ms] ease-[cubic-bezier(.7,0,.2,1)] ${gone ? '[clip-path:circle(0%_at_50%_50%)]' : '[clip-path:circle(150%_at_50%_50%)]'}`}>
-      <img src="/brand/logo-badge.png" alt="" className="spin-slow h-40 w-40" />
+    <div className={`absolute inset-x-0 top-0 z-[70] flex h-screen flex-col items-center justify-center gap-6 bg-grape transition-[clip-path] duration-[900ms] ease-[cubic-bezier(.7,0,.2,1)] ${gone ? '[clip-path:circle(0%_at_50%_50%)]' : '[clip-path:circle(150%_at_50%_50%)]'}`}>
+      <img src={asset('/brand/logo-badge.png')} alt="" className="spin-slow h-40 w-40" />
       <div className="font-display text-xl tracking-wider text-sun">squeezing lemons… {Math.round(progress)}%</div>
     </div>
   )

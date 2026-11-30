@@ -1,6 +1,54 @@
-import React from 'react'
+import React, { Suspense, lazy, useEffect, useState } from 'react'
 import ReactDOM from 'react-dom/client'
-import App from './App.jsx'
+import Fallback from './components/Fallback.jsx'
+import { EMBED, asset, readOptions } from './config'
 import './index.css'
 
-ReactDOM.createRoot(document.getElementById('root')).render(<App />)
+// The 3D experience is its own chunk, so phones/tablets never download three.js.
+const App = lazy(() => import('./App.jsx'))
+
+const DESKTOP = '(min-width: 1024px)'
+const FONTS = 'https://fonts.googleapis.com/css2?family=Bowlby+One&family=Caveat:wght@600;700&family=Nunito:wght@500;700;800;900&display=swap'
+
+function addHead() {
+  const has = (sel) => document.head.querySelector(sel)
+  if (!has('link[href*="Bowlby+One"]')) {
+    const l = document.createElement('link')
+    l.rel = 'stylesheet'; l.href = FONTS
+    document.head.appendChild(l)
+  }
+  // embed build: our stylesheet sits next to tio.js
+  if (EMBED && !has('link[data-tio-css]')) {
+    const l = document.createElement('link')
+    l.rel = 'stylesheet'; l.href = asset('tio.css'); l.dataset.tioCss = ''
+    document.head.appendChild(l)
+  }
+}
+
+function Root() {
+  const [desktop, setDesktop] = useState(() => window.matchMedia(DESKTOP).matches)
+  useEffect(() => {
+    const mq = window.matchMedia(DESKTOP)
+    const on = () => setDesktop(mq.matches)
+    mq.addEventListener('change', on)
+    return () => mq.removeEventListener('change', on)
+  }, [])
+  if (!desktop) return <Fallback />
+  return (
+    <Suspense fallback={<div className="h-screen bg-cream" />}>
+      <App />
+    </Suspense>
+  )
+}
+
+function mount() {
+  const el = document.getElementById('tio-root')
+  if (!el || el.dataset.tioMounted) return
+  el.dataset.tioMounted = '1'
+  readOptions(el)
+  addHead()
+  ReactDOM.createRoot(el).render(<Root />)
+}
+
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount)
+else mount()
