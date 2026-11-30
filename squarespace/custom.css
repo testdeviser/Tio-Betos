@@ -1,0 +1,210 @@
+/* ════════════════════════════════════════════════════════════════════════
+   Tio Beto's 502 — Squarespace 7.1 Custom CSS
+   Paste ALL of this into:  Website → Pages → Custom Code → Custom CSS
+   (older menus: Design → Custom CSS)
+
+   Gives native Squarespace blocks the same look as the 3D hero:
+   chunky Bowlby One headlines, grape outlines, hard "sticker" shadows,
+   pill buttons. It never touches the 3D block (#tio-root styles itself).
+
+   Not yet verified on the client's template — check each section after
+   pasting and tell Claude what looks off.
+   ════════════════════════════════════════════════════════════════════════ */
+
+@import url('https://fonts.googleapis.com/css2?family=Bowlby+One&family=Caveat:wght@600;700&family=Nunito:wght@500;700;800;900&display=swap');
+
+/* ── fonts ─────────────────────────────────────────────────────────────── */
+body,
+body p,
+body .sqs-block-html,
+body .menu-block,
+body .form-wrapper {
+  font-family: 'Nunito', system-ui, sans-serif;
+}
+body p { font-weight: 700; }
+
+body h1,
+body h2,
+body h3 {
+  font-family: 'Bowlby One', system-ui, sans-serif;
+  font-weight: 400;
+  line-height: 0.95;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+}
+body h4 {
+  /* small green label above headings ("WHAT GOES IN EVERY CUP") */
+  font-family: 'Nunito', system-ui, sans-serif;
+  font-weight: 900;
+  font-size: 0.85rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #2F5D1E;
+}
+
+/* Hand-lettered pink note: in a Text block, make a line "Monospace"
+   (the paragraph-style dropdown) and it becomes the Caveat script. */
+body pre,
+body code {
+  font-family: 'Caveat', cursive !important;
+  font-size: 1.8rem;
+  color: #FF3E8A;
+  background: none !important;
+  border: 0 !important;
+  padding: 0 !important;
+  white-space: pre-wrap;
+  line-height: 1;
+}
+
+/* ── buttons: pill, grape outline, hard shadow, little hop on hover ───── */
+body .sqs-block-button-element,
+body .sqs-button-element--primary,
+body .sqs-button-element--secondary,
+body .sqs-button-element--tertiary,
+body .header-actions-action--cta .btn,
+body .form-submit-button,
+body .newsletter-form-button {
+  font-family: 'Nunito', system-ui, sans-serif !important;
+  font-weight: 900 !important;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  border-radius: 999px !important;
+  border: 3px solid #2B1747 !important;
+  box-shadow: 4px 4px 0 #2B1747;
+  transition: transform .15s ease, box-shadow .15s ease;
+}
+body .sqs-block-button-element:hover,
+body .sqs-button-element--primary:hover,
+body .sqs-button-element--secondary:hover,
+body .sqs-button-element--tertiary:hover,
+body .header-actions-action--cta .btn:hover,
+body .form-submit-button:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 #2B1747;
+  opacity: 1 !important;
+}
+
+/* Primary = the ORDER button: sunshine yellow */
+body .sqs-button-element--primary,
+body .header-actions-action--cta .btn {
+  background: #FFC72C !important;
+  color: #2B1747 !important;
+}
+/* Secondary = grape with yellow text */
+body .sqs-button-element--secondary {
+  background: #2B1747 !important;
+  color: #FFC72C !important;
+}
+/* Tertiary = white */
+body .sqs-button-element--tertiary {
+  background: #FFFFFF !important;
+  color: #2B1747 !important;
+}
+
+/* ── images: sticker frame (outline + hard shadow + rounded) ──────────── */
+body .sqs-block-image .fluid-image-container,
+body .sqs-block-image .image-block-wrapper,
+body .user-items-list .list-item-media-inner {
+  border: 3px solid #2B1747;
+  border-radius: 22px;
+  box-shadow: 6px 6px 0 #2B1747;
+  overflow: hidden;
+}
+
+/* ── List sections (Add Section → Lists → "Cards"): sticker cards ─────── */
+body .user-items-list-simple .list-item {
+  background: #FFFFFF;
+  border: 3px solid #2B1747;
+  border-radius: 22px;
+  box-shadow: 6px 6px 0 #2B1747;
+  padding: 18px 18px 24px;
+  transition: transform .2s ease;
+}
+body .user-items-list-simple .list-item:nth-child(odd)  { transform: rotate(-1.2deg); }
+body .user-items-list-simple .list-item:nth-child(even) { transform: rotate(1.2deg); }
+body .user-items-list-simple .list-item:hover { transform: rotate(0) translateY(-4px); }
+body .user-items-list-simple .list-item-content__title {
+  font-family: 'Bowlby One', system-ui, sans-serif;
+  text-transform: uppercase;
+  color: #2B1747;
+}
+
+/* ── Menu block (Menu page) ───────────────────────────────────────────── */
+body .menu-block .menu-section-title {
+  font-family: 'Bowlby One', system-ui, sans-serif;
+  text-transform: uppercase;
+  font-size: 2.2rem;
+  color: #2B1747;
+  border-bottom: 3px dashed #2B1747;
+  padding-bottom: .4em;
+  margin-bottom: 1em;
+}
+body .menu-block .menu-section-description,
+body .menu-block .menu-item-description {
+  font-weight: 700;
+  opacity: .85;
+}
+body .menu-block .menu-item {
+  background: #FFFFFF;
+  border: 3px solid #2B1747;
+  border-radius: 18px;
+  box-shadow: 4px 4px 0 #2B1747;
+  padding: 16px 20px;
+  margin-bottom: 16px;
+}
+body .menu-block .menu-item-title {
+  font-family: 'Bowlby One', system-ui, sans-serif;
+  text-transform: uppercase;
+  font-size: 1.25rem;
+  color: #2B1747;
+}
+body .menu-block .menu-item-price-top,
+body .menu-block .menu-item-price-bottom {
+  display: inline-block;
+  font-family: 'Bowlby One', system-ui, sans-serif;
+  color: #2B1747;
+  background: #FFC72C;
+  border: 2px solid #2B1747;
+  border-radius: 999px;
+  padding: 2px 12px;
+}
+
+/* ── forms (Catering page) ────────────────────────────────────────────── */
+body .form-wrapper .field-element {
+  border: 3px solid #2B1747 !important;
+  border-radius: 14px !important;
+  background: #FFFFFF !important;
+  font-weight: 700;
+}
+body .form-wrapper .field-element:focus {
+  box-shadow: 4px 4px 0 #FF3E8A;
+  outline: none;
+}
+body .form-wrapper .title,
+body .form-wrapper legend {
+  font-weight: 900 !important;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+}
+
+/* ── map + quote blocks ───────────────────────────────────────────────── */
+body .sqs-block-map .sqs-block-content {
+  border: 3px solid #2B1747;
+  border-radius: 22px;
+  box-shadow: 6px 6px 0 #2B1747;
+  overflow: hidden;
+}
+body .sqs-block-quote blockquote {
+  font-family: 'Bowlby One', system-ui, sans-serif;
+  text-transform: uppercase;
+  line-height: 1.05;
+}
+
+/* ── header: logo a touch bigger + playful tilt on hover ──────────────── */
+body .header-title-logo img { transition: transform .25s ease; }
+body .header-title-logo a:hover img { transform: rotate(-8deg) scale(1.05); }
+body .header-nav-item a {
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+}
