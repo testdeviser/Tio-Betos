@@ -134,9 +134,9 @@ export function MenuOverlay({ open, onClose }) {
         </aside>
         <button onClick={onClose} className="absolute right-[2.4vw] top-[2.4vh] grid h-[3.6vw] w-[3.6vw] place-items-center rounded-full bg-grape font-display text-[1.6vw] text-sun transition hover:rotate-90" aria-label="Close menu">✕</button>
       </div>
-      {/* wavy bottom edge */}
-      <svg viewBox="0 0 1440 60" preserveAspectRatio="none" className="block h-[4vw] w-full fill-sun">
-        <path d="M0,0 H1440 V20 C1320,60 1200,60 1080,20 C960,-20 840,-20 720,20 C600,60 480,60 360,20 C240,-20 120,-20 0,20 Z" />
+      {/* wavy bottom edge — the wave stays inside the 0–60 box (dips to y≈6), so no crest gets clipped flat */}
+      <svg viewBox="0 0 1440 60" preserveAspectRatio="none" className="-mt-px block h-[4vw] w-full fill-sun">
+        <path d="M0,0 H1440 V30 C1320,62 1200,62 1080,30 C960,-2 840,-2 720,30 C600,62 480,62 360,30 C240,-2 120,-2 0,30 Z" />
       </svg>
     </div>
   )

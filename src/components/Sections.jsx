@@ -44,8 +44,8 @@ function Divider({ kind, color }) {
     )
   }
   return (
-    <svg aria-hidden viewBox="0 0 1440 60" preserveAspectRatio="none" className="pointer-events-none absolute inset-x-0 top-full z-10 block h-[48px] w-full" style={{ fill: color }}>
-      <path d="M0,0 H1440 V22 C1320,62 1200,62 1080,22 C960,-18 840,-18 720,22 C600,62 480,62 360,22 C240,-18 120,-18 0,22 Z" />
+    <svg aria-hidden viewBox="0 0 1440 60" preserveAspectRatio="none" className="pointer-events-none absolute inset-x-0 top-[calc(100%-1px)] z-10 block h-[48px] w-full" style={{ fill: color }}>
+      <path d="M0,0 H1440 V30 C1320,62 1200,62 1080,30 C960,-2 840,-2 720,30 C600,62 480,62 360,30 C240,-2 120,-2 0,30 Z" />
     </svg>
   )
 }
