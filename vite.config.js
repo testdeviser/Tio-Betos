@@ -28,6 +28,8 @@ export default defineConfig(({ mode }) => {
     define: {
       __EMBED__: JSON.stringify(embed),
       __SINGLE__: JSON.stringify(single),
+      // changes on every build: appended to photo/model URLs so browsers fetch fresh copies after a deploy
+      __BUILD_ID__: JSON.stringify(Date.now().toString(36)),
       // library mode doesn't replace this by itself; React needs it for its prod build
       ...(embed && { 'process.env.NODE_ENV': '"production"' }),
     },
