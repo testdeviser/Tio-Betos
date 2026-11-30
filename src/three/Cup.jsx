@@ -20,17 +20,23 @@ const fillT = () => Math.min(1, story.baseFill + story.fill)
 const pourT = () => Math.min(1, story.introPour + story.pour)
 
 // where each ice cube comes to rest (local coords) + where it starts above the screen
+// depth = how far below the drink's surface the cube's centre settles (always fully submerged).
+// x/z keep the cubes clear of the round logo on the front: two at the sides, three toward the back.
 const ICE = [
-  { rest: [-0.2, -HALF + 0.32, 0.14], from: [-0.9, 7.0, 0.3], rot: [0.3, 0.5, 0.1], spin: [4, 3, 2] },
-  { rest: [0.22, -HALF + 0.31, 0.1], from: [0.8, 7.4, -0.2], rot: [0.1, -0.4, 0.2], spin: [-3, 4, 1] },
-  { rest: [0.0, -HALF + 0.3, -0.24], from: [0.2, 7.8, 0.4], rot: [-0.2, 0.9, 0.0], spin: [2, -3, 4] },
-  { rest: [-0.08, -HALF + 0.72, 0.02], from: [-0.5, 8.2, -0.1], rot: [0.5, 0.2, 0.4], spin: [-4, 2, -3] },
-  { rest: [0.2, -HALF + 0.76, -0.14], from: [0.6, 8.6, 0.2], rot: [0.2, -0.7, -0.3], spin: [3, -2, 3] },
+  { depth: 0.5, rest: [-0.44, 0, 0.04], from: [-0.9, 7.0, 0.3], rot: [0.3, 0.5, 0.1], spin: [4, 3, 2] },
+  { depth: 0.42, rest: [0.44, 0, -0.04], from: [0.8, 7.4, -0.2], rot: [0.1, -0.4, 0.2], spin: [-3, 4, 1] },
+  { depth: 0.26, rest: [0.0, 0, -0.32], from: [0.2, 7.8, 0.4], rot: [-0.2, 0.9, 0.0], spin: [2, -3, 4] },
+  { depth: 0.24, rest: [-0.26, 0, -0.2], from: [-0.5, 8.2, -0.1], rot: [0.5, 0.2, 0.4], spin: [-4, 2, -3] },
+  { depth: 0.3, rest: [0.27, 0, -0.24], from: [0.6, 8.6, 0.2], rot: [0.2, -0.7, -0.3], spin: [3, -2, 3] },
 ]
 
 const ICE_COLOR = new THREE.Color('#D2F1FF')
 const ICE_GLOW = new THREE.Color('#7FD3FF')
 const smooth = THREE.MathUtils.smoothstep
+const ICE_FLOOR = -HALF + FLOOR + 0.2 // lowest a cube's centre can go (half a cube above the floor)
+const fallIn = gsap.parseEase('power2.in')
+const glideOut = gsap.parseEase('power2.out')
+const bobUp = gsap.parseEase('sine.out')
 
 function Ice({ i }) {
   const ref = useRef()
@@ -43,11 +49,17 @@ function Ice({ i }) {
     const melt = clamp01(story['melt' + i])
     const m = ref.current
     m.visible = p > 0.001 && melt < 0.995
-    const e = bounce(p)
-    // ice floats just under the liquid surface (or sits on the floor if the cup is empty)
-    const restY = Math.max(cfg.rest[1], surfaceY(fillT()) + 0.1 + (i % 3) * 0.09) // packed ice pokes above the drink
-    // melting: the cube settles lower and sinks below the surface as it dissolves
-    const y = lerp(cfg.from[1], restY, e) - melt * (0.16 + (i % 3) * 0.06)
+    // cube settles fully inside the drink, a set depth under the surface (rises with the level)
+    const surf = surfaceY(fillT())
+    const restY = Math.max(ICE_FLOOR, surf - cfg.depth)
+    // fall in → plunge a little deeper → bob back up to its spot
+    const plunge = Math.min(0.22, restY - ICE_FLOOR)
+    let y
+    if (p < 0.7) y = lerp(cfg.from[1], restY - plunge, fallIn(p / 0.7))
+    else y = restY - plunge * (1 - bobUp((p - 0.7) / 0.3))
+    // melting: the cube sinks a little further as it dissolves
+    y = Math.max(ICE_FLOOR - 0.1, y - melt * 0.12)
+    const e = glideOut(p)
     m.position.set(lerp(cfg.from[0], cfg.rest[0], e), y, lerp(cfg.from[2], cfg.rest[2], e))
     const t = state.clock.elapsedTime
     const drift = melt * 0.25 * Math.sin(t * 0.8 + i) // softened cube slowly turns in the drink
@@ -62,18 +74,21 @@ function Ice({ i }) {
     m.scale.set(s * (1 + 0.06 * k), s * (1 - 0.22 * k), s * (1 + 0.06 * k))
     // the cube goes glassy and takes on the drink's colour before it disappears
     drink.setRGB(story.r, story.g, story.b, THREE.SRGBColorSpace)
-    mat.current.color.copy(ICE_COLOR).lerp(drink, 0.55 * k)
-    mat.current.emissive.copy(ICE_GLOW).lerp(drink, 0.6 * k)
-    mat.current.opacity = 0.82 * (1 - smooth(melt, 0.45, 1))
+    const under = smooth(surf - y, -0.1, 0.15) // 0 above the drink → 1 once submerged
+    mat.current.color.copy(ICE_COLOR).lerp(drink, 0.12 * under + 0.4 * k)
+    mat.current.emissive.copy(ICE_GLOW).lerp(drink, 0.15 * under + 0.45 * k)
+    mat.current.emissiveIntensity = 0.18 + 0.32 * under * (1 - k) // glows a little so it reads through the drink
+    mat.current.opacity = (0.82 + 0.1 * under) * (1 - smooth(melt, 0.45, 1))
     mat.current.roughness = 0.08 + 0.12 * k
 
     // soft ripples on the surface above the cube while it dissolves
     const g = ripples.current
-    const active = p > 0.98 && melt > 0.01 && melt < 0.99 && fillT() > 0.05
+    const entry = p > 0.45 && p < 1 ? Math.sin(Math.PI * (p - 0.45) / 0.55) : 0
+    const active = (entry > 0.01 || (p > 0.98 && melt > 0.01 && melt < 0.99)) && fillT() > 0.05
     g.visible = active
     if (active) {
-      g.position.set(cfg.rest[0], surfaceY(fillT()) + 0.004, cfg.rest[2])
-      const strength = Math.sin(Math.PI * melt) * 0.55
+      g.position.set(m.position.x, surf + 0.004, m.position.z)
+      const strength = Math.max(entry * 0.8, Math.sin(Math.PI * melt) * 0.55)
       g.children.forEach((ring, r) => {
         const ph = (t * 0.7 + r / g.children.length + i * 0.13) % 1
         ring.scale.setScalar(0.08 + ph * 0.34)
@@ -83,7 +98,7 @@ function Ice({ i }) {
   })
   return (
     <>
-      <RoundedBox ref={ref} args={[0.4, 0.4, 0.4]} radius={0.09} smoothness={4} renderOrder={3}>
+      <RoundedBox ref={ref} args={[0.4, 0.4, 0.4]} radius={0.09} smoothness={4} renderOrder={1.5}>
         <meshPhysicalMaterial
           ref={mat}
           color="#D2F1FF" emissive="#7FD3FF" emissiveIntensity={0.18} transparent opacity={0.82} roughness={0.08} metalness={0}
@@ -144,7 +159,8 @@ function Liquid() {
     <group>
       <mesh ref={body} renderOrder={1}>
         <cylinderGeometry args={[0.6, 0.6, 0.01, 8, 1, true]} />
-        <meshPhysicalMaterial ref={mat} toneMapped={false} transparent opacity={0.9} roughness={0.15} clearcoat={0.6} side={THREE.DoubleSide} />
+        {/* depthWrite off so ice/fruit inside the drink stay visible through it */}
+        <meshPhysicalMaterial ref={mat} toneMapped={false} transparent opacity={0.9} depthWrite={false} roughness={0.15} clearcoat={0.6} side={THREE.DoubleSide} />
       </mesh>
       <mesh ref={top} rotation-x={-Math.PI / 2} renderOrder={2}>
         <circleGeometry args={[1, 64]} />
