@@ -1,0 +1,73 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html, body { background: #FBF5EA; color: #2B1747; }
+body { font-family: Nunito, system-ui, sans-serif; overflow-x: hidden; }
+
+/* Lenis */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+
+/* paper grain over everything */
+.grain {
+  pointer-events: none; position: fixed; inset: 0; z-index: 60; opacity: .09; mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
+.headline { font-family: "Bowlby One", system-ui, sans-serif; line-height: .86; letter-spacing: -.01em; }
+.line { display: block; overflow: hidden; padding: .04em 0; }
+.word { display: inline-block; will-change: transform; }
+
+/* tilted ticker */
+@keyframes ticker { from { transform: translateX(0) } to { transform: translateX(-50%) } }
+.ticker-track { animation: ticker 28s linear infinite; }
+
+@keyframes bob { 0%,100% { transform: translateY(0) } 50% { transform: translateY(8px) } }
+.bob { animation: bob 1.6s ease-in-out infinite; }
+
+@keyframes spin { to { transform: rotate(360deg) } }
+.spin-slow { animation: spin 2.4s linear infinite; }
+
+/* hero sunburst + spinning badge */
+.sunburst {
+  border-radius: 9999px;
+  --ray: rgba(255,199,44,.38);
+  background: repeating-conic-gradient(from 0deg, var(--ray) 0deg 7.5deg, transparent 7.5deg 15deg);
+  -webkit-mask-image: radial-gradient(circle, #000 18%, transparent 62%);
+          mask-image: radial-gradient(circle, #000 18%, transparent 62%);
+  animation: spin 90s linear infinite;
+}
+.spin-badge { animation: spin 14s linear infinite; }
+button:hover > .spin-badge { animation-duration: 5s; }
+
+/* crumpled paper: soft lit folds, multiplied over everything */
+.paper {
+  pointer-events: none; position: fixed; inset: 0; z-index: 59; opacity: .22; mix-blend-mode: multiply;
+  background-size: 1100px 1100px;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='1100' height='1100'><filter id='p' x='0' y='0'><feTurbulence type='fractalNoise' baseFrequency='.006 .009' numOctaves='5' seed='7' stitchTiles='stitch'/><feDiffuseLighting lighting-color='white' surfaceScale='4.5' diffuseConstant='1.05'><feDistantLight azimuth='225' elevation='52'/></feDiffuseLighting></filter><rect width='100%' height='100%' filter='url(%23p)'/></svg>");
+}
+
+/* order ticket zig-zag bottom */
+.ticket-paper {
+  -webkit-mask: linear-gradient(#000 0 0) top / 100% calc(100% - .9vw) no-repeat, conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / 1.3vw .9vw repeat-x;
+          mask: linear-gradient(#000 0 0) top / 100% calc(100% - .9vw) no-repeat, conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / 1.3vw .9vw repeat-x;
+}
+
+/* purple counter the cup sits on */
+.counter-arc { border-radius: 50% 50% 0 0 / 100% 100% 0 0; }
+
+@keyframes logobob { 0%,100% { translate: 0 0 } 50% { translate: 0 -.5vw } }
+.logo-bob { animation: logobob 2.4s ease-in-out infinite; }
+
+/* hand-placed poster letters: gentle arch + per-letter tilt (vars set inline) */
+.placed { transform: translateY(var(--lift, 0)) rotate(var(--tilt, 0deg)); }
+
+@keyframes logobob { 0%,100% { translate: 0 0 } 50% { translate: 0 -.5vw } }
+.logo-bob { animation: logobob 2.4s ease-in-out infinite; }
+
+/* mini stickers: gentle float + marching dashed arrow */
+@keyframes notefloat { 0%,100% { translate: 0 0 } 50% { translate: 0 -.45vw } }
+.note-float { animation: notefloat 2.2s ease-in-out infinite; }
+@keyframes march { to { stroke-dashoffset: -24 } }
+.march { stroke-dasharray: 7 5; animation: march .9s linear infinite; }
