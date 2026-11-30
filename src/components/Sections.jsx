@@ -110,7 +110,7 @@ function useReveal(ref) {
 // 1.3 Fan favorites — Lists → Cards (4 columns)
 function Favorites() {
   return (
-    <Section id="favorites" theme="lightest" className="pb-[110px] pt-[90px]">
+    <Section id="favorites" theme="lightest" className="pb-[110px] pt-[160px]">
       <div className="reveal mb-[56px] flex items-end justify-between gap-8">
         <div>
           <Label>{FAVORITES.label}</Label>
