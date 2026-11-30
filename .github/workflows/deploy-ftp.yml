@@ -1,4 +1,4 @@
-# Build the standalone site and upload dist/ to the FTP server on every push.
+# Build the standalone site and upload dist/ to the FTP server on every push to main.
 #
 # Secrets (Settings → Secrets and variables → Actions):
 #   FTP_SERVER, FTP_USERNAME, FTP_PASSWORD
@@ -10,7 +10,7 @@ name: Deploy to FTP
 
 on:
   push:
-    branches: [sahil]
+    branches: [main] # deploys only from main
   workflow_dispatch: # "Run workflow" button in the Actions tab
 
 concurrency:
