@@ -81,10 +81,11 @@ function Btn({ href, kind = 'primary', small, children }) {
 }
 
 // Image block with the sticker frame
-function Photo({ src, alt, className = '', imgClass = '', pos = 'center' }) {
+// the frame takes the photo's own shape, so the photo is never cropped
+function Photo({ src, alt, className = '', imgClass = '' }) {
   return (
     <div className={`overflow-hidden rounded-[22px] border-[3px] border-grape bg-white shadow-[6px_6px_0_#2B1747] ${className}`}>
-      <img src={asset(src)} alt={alt} loading="lazy" className={`h-full w-full object-cover ${imgClass}`} style={{ objectPosition: pos }} />
+      <img src={asset(src)} alt={alt} loading="lazy" className={`block h-auto w-full ${imgClass}`} />
     </div>
   )
 }
@@ -122,8 +123,11 @@ function Favorites() {
         {FAVORITES.cards.map((c, i) => (
           <article key={c.title} className="reveal" style={{ transitionDelay: `${i * 90}ms` }}>
             <div className={`flex h-full flex-col rounded-[22px] border-[3px] border-grape bg-white p-[14px] pb-[20px] shadow-[6px_6px_0_#2B1747] transition-transform duration-200 hover:!rotate-0 hover:-translate-y-1 ${i % 2 ? 'rotate-[1.2deg]' : '-rotate-[1.2deg]'}`}>
-              <div className="aspect-[4/3.4] overflow-hidden rounded-[14px] border-[3px] border-grape">
-                <img src={asset(c.img)} alt={c.title} loading="lazy" className="h-full w-full object-cover object-bottom" />
+              {/* same 4:5 frame on every card; the whole photo fits inside (never cropped),
+                  and a blurred copy of it fills any leftover space */}
+              <div className="relative aspect-[4/5] overflow-hidden rounded-[14px] border-[3px] border-grape bg-cream">
+                <img src={asset(c.img)} alt="" aria-hidden loading="lazy" className="absolute inset-0 h-full w-full scale-125 object-cover opacity-80 blur-xl" />
+                <img src={asset(c.img)} alt={c.title} loading="lazy" className="relative h-full w-full object-contain" />
               </div>
               <div className="mt-4 flex items-start justify-between gap-2 px-1">
                 <h3 className="font-display text-[22px] uppercase leading-[0.95]">{c.title}</h3>
@@ -220,7 +224,7 @@ function HowWeMakeIt() {
     <Section id="fresh" theme="lightest" className="pb-[110px] pt-[140px]">
       <div className="grid grid-cols-2 items-center gap-[80px]">
         <div className="reveal relative">
-          <Photo src={HOW.img} alt="Fresh lemonade with a lemon wheel" className="aspect-[4/4.4] -rotate-2" pos="50% 70%" />
+          <Photo src={HOW.img} alt="Fresh lemonade with a lemon wheel" className="-rotate-2" />
           <Hand className="absolute -bottom-6 -right-6 rotate-[-6deg] rounded-[14px] border-[3px] border-grape bg-white px-4 py-2 shadow-[4px_4px_0_#2B1747]">{HOW.note}</Hand>
         </div>
         <div className="reveal" style={{ transitionDelay: '120ms' }}>
@@ -255,7 +259,7 @@ function Lunch() {
           <div className="mt-10"><Btn href={ORDER_HREF}>{LUNCH.button}</Btn></div>
         </div>
         <div className="reveal" style={{ transitionDelay: '120ms' }}>
-          <Photo src={LUNCH.img} alt="Lunch combo: BBQ sandwich, chips and a 16oz drink" className="aspect-square rotate-2 !border-cream !shadow-[8px_8px_0_#FFC72C]" />
+          <Photo src={LUNCH.img} alt="Lunch combo: BBQ sandwich, chips and a 16oz drink" className="rotate-2 !border-cream !shadow-[8px_8px_0_#FFC72C]" />
         </div>
       </div>
     </Section>
@@ -274,7 +278,7 @@ function Catering() {
           <div className="mt-9"><Btn href={TEL} kind="secondary">{CATERING.button}</Btn></div>
         </div>
         <div className="reveal" style={{ transitionDelay: '120ms' }}>
-          <Photo src={CATERING.img} alt="Gallon jugs of lemonade and aguas frescas" className="aspect-[4/3.6] -rotate-2" pos="50% 80%" />
+          <Photo src={CATERING.img} alt="Gallon jugs of lemonade and aguas frescas" className="-rotate-2" />
         </div>
       </div>
       <ol className="mt-[80px] grid grid-cols-3 gap-[28px]">
@@ -298,9 +302,9 @@ function About() {
     <Section id="about" theme="accent" className="py-[110px]">
       <div className="grid grid-cols-[1fr_1.1fr] items-center gap-[90px]">
         <div className="reveal relative">
-          <Photo src={ABOUT.img} alt="The Tio Beto's Fresh Drinks sign outside the shop" className="aspect-[4/4.2] rotate-[-2deg]" pos="50% 40%" />
+          <Photo src={ABOUT.img} alt="The Tio Beto's Fresh Drinks sign outside the shop" className="rotate-[-2deg]" />
           <div className="absolute -bottom-10 -right-10 w-[44%] rotate-[6deg]">
-            <Photo src={ABOUT.badge} alt="Team member holding the Grade A health inspection certificate" className="aspect-square" pos="30% 50%" />
+            <Photo src={ABOUT.badge} alt="Team member holding the Grade A health inspection certificate" className="" />
             <Hand className="mx-auto mt-3 w-max rotate-[-4deg] rounded-[12px] border-[3px] border-grape bg-white px-3 py-1.5 text-[22px] shadow-[4px_4px_0_#2B1747]">{ABOUT.badgeNote}</Hand>
           </div>
         </div>
@@ -331,7 +335,7 @@ function Follow() {
       <div className="grid grid-cols-6 gap-[18px]">
         {FOLLOW.photos.map((p, i) => (
           <a key={p} href={INSTAGRAM} target="_blank" rel="noreferrer" className="reveal group block" style={{ transitionDelay: `${i * 60}ms` }}>
-            <Photo src={p} alt="" className={`aspect-square transition-transform duration-200 group-hover:-translate-y-1 group-hover:rotate-0 ${i % 2 ? 'rotate-2' : '-rotate-2'}`} />
+            <Photo src={p} alt="" className={`transition-transform duration-200 group-hover:-translate-y-1 group-hover:rotate-0 ${i % 2 ? 'rotate-2' : '-rotate-2'}`} />
           </a>
         ))}
       </div>
