@@ -182,15 +182,6 @@ function SpinBadge() {
   )
 }
 
-function GradeSticker() {
-  return (
-    <div className="flex w-max -rotate-6 items-center gap-[0.6vw] rounded-full border-[0.18vw] border-grape bg-white py-[0.35vw] pl-[0.35vw] pr-[1vw] shadow-[0.25vw_0.25vw_0_#2B1747]">
-      <span className="grid h-[2.2vw] w-[2.2vw] place-items-center rounded-full bg-leaf font-display text-[1.3vw] text-white">A</span>
-      <span className="text-[0.75vw] font-black uppercase leading-tight tracking-wider">Health inspection<br />grade A</span>
-    </div>
-  )
-}
-
 function CatchCounter() {
   const [n, setN] = useState(0)
   const ref = useRef()
@@ -375,8 +366,7 @@ export default function Story({ ready }) {
       {/* hero side UI */}
       <div className="intro-fade absolute bottom-[16vh] left-[4vw] z-30 w-[24vw]">
         <div className="hero-ui">
-          <GradeSticker />
-          <p className="mt-[1.4vw] text-[1.3vw] font-extrabold leading-snug text-grape">
+          <p className="text-[1.3vw] font-extrabold leading-snug text-grape">
             Lemonades, dirty sodas, aguas frescas &amp; snacks — made fresh, just for you in Crestwood, KY.
           </p>
           {/* hidden for now — buttons + scroll cue
