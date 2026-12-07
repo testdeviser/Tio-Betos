@@ -304,7 +304,7 @@ function About() {
         <div className="reveal relative">
           <Photo src={ABOUT.img} alt="The Tio Beto's Fresh Drinks sign outside the shop" className="rotate-[-2deg]" />
           <div className="absolute -bottom-10 -right-10 w-[44%] rotate-[6deg]">
-            <Photo src={ABOUT.badge} alt="Team member holding the Grade A health inspection certificate" className="" />
+            <Photo src={ABOUT.badge} alt="Team member outside the shop holding four drinks like balloons" className="" />
             <Hand className="mx-auto mt-3 w-max rotate-[-4deg] rounded-[12px] border-[3px] border-grape bg-white px-3 py-1.5 text-[22px] shadow-[4px_4px_0_#2B1747]">{ABOUT.badgeNote}</Hand>
           </div>
         </div>

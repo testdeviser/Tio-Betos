@@ -146,12 +146,12 @@ export const CATERING = {
 // ── About page (short version on home) ──────────────────────────────────
 export const ABOUT = {
   img: '/photos/shop-sign.jpg',
-  badge: '/photos/grade-a.jpg',
+  badge: '/photos/drink-balloons.jpg',
   label: 'Our story',
   title: 'Hola! We’re Tio Beto’s.',
   // draft — client to confirm/edit
   text: 'Tio Beto’s 502 is a little drink shop in Crestwood, Kentucky with a big love for fresh fruit. Every lemonade is squeezed to order, every agua fresca is made fresh, and every cup is packed with ice — because that’s how Tio Beto always made it. Come for the drinks, stay for the good vibes.',
-  badgeNote: 'Grade A from the health dept!',
+  badgeNote: 'drinks so good they float!',
 }
 
 // ── 1.8 Follow along (Instagram block / image grid) ─────────────────────
